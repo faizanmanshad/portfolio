@@ -1,6 +1,6 @@
 ---
 title: "BIM to Augmented Reality: A Standardized Multimodal Deployment Framework for Construction Layout Visualization"
-shortTitle: "BIM to AR Framework"
+shortTitle: "BIM to Augmented Reality (AR) Framework"
 type: "SSRN Preprint · Journal Under Review"
 domains: ["BIM", "Augmented Reality", "Construction Tech"]
 dateDisplay: "2026"

@@ -14,8 +14,14 @@ const isSideBySideEnabled = entry.collection === 'recognition' || entry.collecti
 const hasMediaContent = data.media && data.media.length > 0;
 const shouldShowSideBySide = hasMediaContent || isSideBySideEnabled;
 
-const backLinkHref = entry.collection === 'experience' ? '/academic/#practice' : '/academic/#projects';
-const backLinkLabel = entry.collection === 'experience' ? 'Professional Experience ↗' : 'Academic Projects ↗';
+const backLinkMap: Record<string, { href: string; label: string }> = {
+  experience: { href: '/academic/#practice', label: 'Professional Experience ↗' },
+  education: { href: '/academic/#education', label: 'Education ↗' },
+  recognition: { href: '/academic/#recognition', label: 'Honors & Awards ↗' },
+  projects: { href: '/academic/#projects', label: 'Academic Projects ↗' },
+};
+const { href: backLinkHref, label: backLinkLabel } =
+  backLinkMap[entry.collection] ?? backLinkMap.projects;
 ---
 
 <Layout title={`${data.title} | Faizan Manshad`} description={data.deck || data.summary}>

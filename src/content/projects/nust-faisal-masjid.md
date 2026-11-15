@@ -1,6 +1,6 @@
 ---
-title: "Structural Analysis & Design of NUST Mosque"
-shortTitle: "NUST Mosque Design"
+title: "Structural Analysis & Reinforced Concrete Design of a Large-Span University Mosque"
+shortTitle: "University Mosque Structural Analysis & Design"
 type: "Course End Project (DOS)"
 domains: ["Structural Engineering", "Seismic Design", "BIM & Modeling"]
 dateStart: "2026-05-19"

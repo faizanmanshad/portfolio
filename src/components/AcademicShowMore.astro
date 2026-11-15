@@ -17,13 +17,23 @@ const { listId, total, label } = Astro.props;
 )}
 
 <script>
+  let savedShownByList: Record<string, number> = {};
+  try {
+    if (sessionStorage.getItem('portfolio-academic-restore') === '1') {
+      const raw = sessionStorage.getItem('portfolio-academic-return');
+      if (raw) savedShownByList = JSON.parse(raw)?.shownByList || {};
+    }
+  } catch {}
+
   document.querySelectorAll<HTMLElement>('[data-academic-pagination]').forEach(controls => {
     const button = controls.querySelector('button');
     const status = controls.querySelector('[role="status"]');
     const list = document.getElementById(button?.getAttribute('aria-controls') || '');
     if (!button || !status || !list) return;
     const items = Array.from(list.children) as HTMLElement[];
-    let shown = Math.min(6, items.length);
+    const listId = list.id;
+    const restoredCount = Number(savedShownByList[listId] || 0);
+    let shown = Math.min(Math.max(6, restoredCount), items.length);
     items.forEach((item, index) => { item.hidden = index >= shown; });
     const update = () => {
       status.textContent = `Showing ${shown} of ${items.length}`;

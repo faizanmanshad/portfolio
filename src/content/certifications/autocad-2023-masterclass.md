@@ -1,13 +1,13 @@
 ---
-title: "AutoCAD 2023 Masterclass - Produce Amazing Site Plans"
-shortTitle: "AutoCAD Masterclass"
-type: "Certification"
-organization: "Packt / Coursera"
-domains: ["CAD Drafting", "Civil Engineering"]
+title: "AutoCAD 2023 Masterclass: Civil Site Plans & CAD Drafting"
+shortTitle: "AutoCAD 2023 Civil Site Plan & Drafting Masterclass"
+type: "Verified Course Certificate"
+organization: "Packt · Coursera"
+domains: ["Computer-Aided Design (CAD)", "Civil Engineering Drafting"]
 dateStart: "2025-04-30"
 dateDisplay: "2025"
 priority: 2
-summary: "Comprehensive masterclass on professional civil site plan creation, layers, dynamic blocks, and production CAD workflows."
+summary: "Verified Coursera masterclass authorized by Packt covering precision 2D civil site layouts, coordinate geometry, layer management, dynamic blocks, and construction sheet plotting in AutoCAD 2023."
 media: ["04-certifications-professional-development/display/autocad-2023-masterclass.webp"]
 links:
   - label: "Verify Coursera"
@@ -15,4 +15,6 @@ links:
 verificationStatus: "official-document"
 ---
 
-Authorized by Packt and offered through Coursera, focusing on real-world engineering site layouts, coordinates, plotting standards, and digital drafting accuracy.
+Completed the **AutoCAD 2023 Masterclass — Produce Amazing Site Plans**, offered through **Coursera** and authorized by **Packt**.
+
+The training focused on production-grade 2D civil engineering drafting workflows, including structured layer standards, coordinate-based site plan layout, reusable dynamic blocks, annotation scaling, and technical sheet preparation for engineering documentation.

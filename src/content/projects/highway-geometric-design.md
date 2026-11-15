@@ -1,6 +1,6 @@
 ---
-title: "Geometric Design Features & Road Safety Assessment of Taxila GT Road"
-shortTitle: "Taxila GT Road Geometric Design"
+title: "Highway Geometric Design & Road Safety Assessment of an Arterial Corridor (N-5)"
+shortTitle: "Highway Geometric Design & Road Safety Assessment"
 type: "Complex Engineering Problem (CEE 417)"
 domains: ["Highway Engineering", "Transportation", "Road Safety"]
 dateStart: "2026-05-10"

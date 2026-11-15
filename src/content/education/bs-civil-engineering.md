@@ -1,6 +1,6 @@
 ---
 title: "Higher Education: Bachelor of Science in Civil Engineering"
-shortTitle: "BS Civil Engineering"
+shortTitle: "Bachelor of Science in Civil Engineering"
 type: "Degree"
 dateDisplay: "2022 - 2026"
 priority: 1

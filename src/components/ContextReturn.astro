@@ -38,11 +38,20 @@
         source.origin === location.origin &&
         normalize(source.pathname) !== current
       ) {
+        const sourcePath = normalize(source.pathname);
         const name = sessionStorage.getItem(
-          `portfolio-title:${normalize(source.pathname)}`,
+          `portfolio-title:${sourcePath}`,
         );
+        let fallbackHash = source.hash;
+        if (!fallbackHash && sourcePath === "/academic/") {
+          try {
+            const raw = sessionStorage.getItem("portfolio-academic-return");
+            const savedAcademic = raw ? JSON.parse(raw) : null;
+            if (savedAcademic?.hash) fallbackHash = savedAcademic.hash;
+          } catch {}
+        }
         previous = {
-          href: source.pathname + source.search + source.hash,
+          href: source.pathname + source.search + fallbackHash,
           label: name || labelFor(source.pathname),
         };
       }
@@ -80,6 +89,23 @@
       history.replaceState({ ...history.state, portfolioReturn: previous }, "");
     } catch {}
   }
+
+  document
+    .querySelectorAll<HTMLAnchorElement>('#context-return, a.archive, a.project-back-link')
+    .forEach((backAnchor) => {
+      backAnchor.addEventListener(
+        "click",
+        () => {
+          try {
+            const dest = new URL(backAnchor.href, location.origin);
+            if (normalize(dest.pathname) === "/academic/") {
+              sessionStorage.setItem("portfolio-academic-restore", "1");
+            }
+          } catch {}
+        },
+        { capture: true },
+      );
+    });
 </script>
 <style>
   .context-return {

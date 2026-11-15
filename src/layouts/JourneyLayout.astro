@@ -84,7 +84,14 @@ const isAcademicDatabase = entry.id === "academic-resource-database" || !!entry.
               : (entry.data.type || "ACTIVITY")}
             <span> / {entry.data.dateDisplay}</span>
           </p>
-          <h1>{entry.data.title}</h1>
+          <h1
+            class:list={[
+              { "is-long-title": entry.data.title.length > 68 },
+              { "is-conference-title": entry.collection === "conferences" },
+            ]}
+          >
+            {entry.data.title}
+          </h1>
           {entry.data.organization ? (
             <p class="institution">{entry.data.organization}</p>
           ) : (
@@ -172,6 +179,16 @@ const isAcademicDatabase = entry.id === "academic-resource-database" || !!entry.
     line-height: 1.08;
     letter-spacing: -0.045em;
     margin: 18px 0 26px;
+  }
+  h1.is-long-title {
+    font-size: clamp(25px, 2.7vw, 38px);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+  }
+  h1.is-conference-title {
+    font-size: clamp(21px, 2.2vw, 31px);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
   }
   .institution {
     font-size: 20px;

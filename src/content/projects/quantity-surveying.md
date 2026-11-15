@@ -1,6 +1,6 @@
 ---
 title: "Complete Building Quantity Takeoff & Material Cost Estimation"
-shortTitle: "Quantity Surveying Takeoff"
+shortTitle: "Building Quantity Takeoff & Cost Estimation"
 type: "Semester Project"
 domains: ["Quantity Surveying", "Cost Estimation", "Construction Economics"]
 dateStart: "2025-05-20"

@@ -1,6 +1,6 @@
 ---
 title: "Indeterminate Structural Analysis: Manual Calculations vs. RISA-2D"
-shortTitle: "Indeterminate Analysis (RISA-2D)"
+shortTitle: "Indeterminate Structural Analysis (Manual & RISA-2D)"
 type: "Complex Engineering Problem"
 domains: ["Structural Analysis", "Computational Mechanics"]
 dateStart: "2024-12-20"

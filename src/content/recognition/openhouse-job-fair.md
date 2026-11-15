@@ -1,17 +1,20 @@
 ---
-title: "3rd Position — Final Year Project Exhibition (Open House & Job Fair)"
+title: "3rd Position — Civil Engineering Final Year Project Exhibition (Spring 2026)"
 shortTitle: "3rd Position — Final Year Project Exhibition"
-type: "Project Exhibition"
-domains: ["Civil Engineering", "Exhibition"]
+type: "Capstone Project Exhibition Award"
+domains: ["Civil Engineering", "Research Exhibition", "Augmented Reality"]
 dateStart: "2026-06-03"
 dateDisplay: "2026"
-organization: "COMSATS University"
+organization: "COMSATS University Islamabad, Wah Campus"
+location: "Wah Cantt, Pakistan"
 priority: 2
 verificationStatus: "official-document"
 media:
   - "01-honors-awards/display/3rd-position-openhouse-job-fair.webp"
   - "01-honors-awards/display/3rd-position-open-house-certificate-recieving.webp"
-summary: "Our final year project placed third in Civil Engineering at the Spring 2026 Open House & Job Fair."
+summary: "Awarded 3rd Position in the Civil Engineering department at the Spring 2026 Final Year Project Open House & Exhibition for our multimodal BIM-to-AR visualization study."
 ---
 
-We presented our final year project at COMSATS Wah on 3 June 2026. It placed third in the Civil Engineering department’s final year project category.
+Presented our undergraduate capstone research project at the **Spring 2026 Open House & Job Fair** hosted at **COMSATS University Islamabad, Wah Campus** on **June 3, 2026**.
+
+Evaluated by an academic and industry review panel against graduating capstone projects across the Department of Civil Engineering, our project (*BIM to Augmented Reality: A Standardized Multimodal Deployment Framework for Construction Layout Visualization*) earned **3rd Position** overall.

@@ -1,6 +1,6 @@
 ---
 title: "Structural Design of Three-Story Reinforced Concrete School Building"
-shortTitle: "RC School Building Structural Design"
+shortTitle: "Reinforced Concrete School Building Structural Design"
 type: "Complex Engineering Problem (CEE308)"
 domains: ["Structural Engineering", "Reinforced Concrete", "Building Design"]
 dateStart: "2025-06-12"

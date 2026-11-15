@@ -597,11 +597,58 @@ import { SITE_METADATA } from "../../consts";
     });
   });
 
-  function updateIndex() {
+  function getActiveSectionId() {
     let active = sections[0]?.id;
     sections.forEach((section) => {
       if (section.getBoundingClientRect().top <= 180) active = section.id;
     });
+    return active;
+  }
+
+  function saveAcademicReturnState() {
+    const activeId = getActiveSectionId();
+    const shownByList: Record<string, number> = {};
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-academic-pagination] button[aria-controls]")
+      .forEach((button) => {
+        const listId = button.getAttribute("aria-controls");
+        const list = listId ? document.getElementById(listId) : null;
+        if (!listId || !list) return;
+        shownByList[listId] = Array.from(list.children).filter(
+          (child) => !(child as HTMLElement).hidden,
+        ).length;
+      });
+    try {
+      sessionStorage.setItem(
+        "portfolio-academic-return",
+        JSON.stringify({
+          hash: activeId ? `#${activeId}` : location.hash || "",
+          scrollY: Math.round(window.scrollY),
+          shownByList,
+        }),
+      );
+    } catch {}
+  }
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>("a[href]");
+      if (!anchor) return;
+      try {
+        const dest = new URL(anchor.href, location.origin);
+        if (dest.origin === location.origin && dest.pathname !== location.pathname) {
+          saveAcademicReturnState();
+        }
+      } catch {}
+    },
+    { capture: true },
+  );
+  addEventListener("pagehide", saveAcademicReturnState);
+
+  function updateIndex() {
+    const active = getActiveSectionId();
     links.forEach((link) => {
       if (link.hash === `#${active}`)
         link.setAttribute("aria-current", "location");
@@ -610,6 +657,50 @@ import { SITE_METADATA } from "../../consts";
     if (sectionPicker && active) sectionPicker.value = active;
     ticking = false;
   }
+
+  try {
+    if (sessionStorage.getItem("portfolio-academic-restore") === "1") {
+      const raw = sessionStorage.getItem("portfolio-academic-return");
+      sessionStorage.removeItem("portfolio-academic-restore");
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved?.shownByList && typeof saved.shownByList === "object") {
+          Object.entries(saved.shownByList).forEach(([listId, count]) => {
+            const list = document.getElementById(listId);
+            const shownCount = Number(count || 0);
+            if (!list || !shownCount) return;
+            const items = Array.from(list.children) as HTMLElement[];
+            items.forEach((item, index) => {
+              item.hidden = index >= Math.max(6, shownCount);
+            });
+            const btn = document.querySelector<HTMLButtonElement>(
+              `button[aria-controls="${listId}"]`,
+            );
+            if (btn) btn.hidden = shownCount >= items.length;
+            const status = btn?.parentElement?.querySelector('[role="status"]');
+            if (status) {
+              status.textContent = `Showing ${Math.min(Math.max(6, shownCount), items.length)} of ${items.length}`;
+            }
+          });
+        }
+        if (saved?.hash) {
+          history.replaceState(history.state, "", saved.hash);
+        }
+        if (typeof saved?.scrollY === "number" && saved.scrollY >= 0) {
+          const restoreScroll = () => {
+            window.scrollTo({ top: saved.scrollY, behavior: "instant" });
+            updateIndex();
+          };
+          restoreScroll();
+          requestAnimationFrame(() => {
+            restoreScroll();
+            requestAnimationFrame(restoreScroll);
+          });
+        }
+      }
+    }
+  } catch {}
+
   addEventListener(
     "scroll",
     () => {

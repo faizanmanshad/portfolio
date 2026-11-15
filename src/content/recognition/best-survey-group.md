@@ -1,18 +1,21 @@
 ---
 title: "Best Survey Group Award — Undergraduate Field Surveying Camp"
 shortTitle: "Best Survey Group — Field Surveying Camp"
-type: "Award"
-domains: ["Surveying", "Field Work"]
+type: "Departmental Field Award"
+domains: ["Geomatics & Surveying", "Field Engineering"]
 dateStart: "2024-08-19"
 dateDisplay: "2024"
-organization: "COMSATS University"
+organization: "COMSATS University Islamabad, Wah Campus"
+location: "Abbottabad, Pakistan"
 priority: 4
 verificationStatus: "official-document"
 media:
   - "06-internship-certificate/display/survey-best-group-certificate.webp"
   - "06-internship-certificate/display/survey-camp-certificate-recieving.webp"
   - "06-internship-certificate/display/survey-camp-whole-batch.webp"
-summary: "Our group received the Best Survey Group award at the Abbottabad survey camp."
+summary: "Awarded Best Survey Group out of the Fall 2022 undergraduate civil engineering cohort at the intensive two-week Field Surveying Camp in Abbottabad (August 5–19, 2024)."
 ---
 
-I attended the COMSATS Wah survey camp in Abbottabad from 5 to 19 August 2024. Our group was named Best Survey Group for the FA22 batch.
+Completed the mandatory two-week **Undergraduate Civil Engineering Field Surveying Camp** conducted by **COMSATS University Islamabad, Wah Campus** in **Abbottabad, Pakistan** from **August 5 to August 19, 2024**.
+
+Following practical field assessments in topographic mapping, traversing, leveling, and survey instrument operation across hilly terrain, our team was awarded the **Best Survey Group** distinction for the **Fall 2022 undergraduate civil engineering cohort**.

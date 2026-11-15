@@ -1,6 +1,6 @@
 ---
-title: "Wastewater & Combined Sewerage System Design Using EPA SWMM"
-shortTitle: "Combined Sewerage Design (EPA SWMM)"
+title: "Wastewater & Combined Sewerage System Design Using Stormwater Modeling (EPA SWMM)"
+shortTitle: "Combined Sewerage System Design (EPA SWMM)"
 type: "Semester Project"
 domains: ["Environmental Engineering", "Hydraulics", "Urban Drainage"]
 dateStart: "2025-05-30"
