@@ -26,7 +26,14 @@ const sitemapMirror = () => ({
 // https://astro.build/config
 export default defineConfig({
   site: 'https://faizanmanshad.com',
-  integrations: [react(), sitemap(), sitemapMirror()],
+  trailingSlash: 'always',
+  integrations: [
+    react(),
+    sitemap({
+      filter: (page) => !page.endsWith('/404/'),
+    }),
+    sitemapMirror(),
+  ],
   vite: {
     resolve: {
       alias: [

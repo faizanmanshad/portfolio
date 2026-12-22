@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://faizanmanshad.com/sitemap.xml
 Sitemap: https://faizanmanshad.com/sitemap-index.xml

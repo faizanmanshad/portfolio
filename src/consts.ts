@@ -1,35 +1,45 @@
 /**
  * Global Site Configuration & Metadata
- * 
- * Edit this file to control how your website appears on Google and when 
- * shared on social media (Discord, Twitter, LinkedIn, etc.)
+ *
+ * Controls site-wide titles, meta descriptions, canonical domain,
+ * and verified profile URLs for SEO and structured data.
  */
 
+export const SITE_URL = "https://faizanmanshad.com";
+export const SITE_NAME = "Faizan Manshad";
 export const MEDIA_BASE_URL = "https://media.faizanmanshad.com";
 
 export const SITE_METADATA = {
   // Default metadata used when a specific page doesn't provide its own
   default: {
     title: "Faizan Manshad",
-    description: "Faizan Manshad’s civil engineering portfolio, including Revit drawings, construction experience and research on mobile augmented reality.",
+    description:
+      "Faizan Manshad’s civil engineering portfolio, including Revit drawings, construction experience, and research on mobile augmented reality.",
   },
 
   // Specific page metadata
   home: {
-    title: "Faizan Manshad | Civil Engineering, BIM & Structural Design",
-    description: "Explore Faizan Manshad's work across civil engineering, structural design, BIM, digital construction, and emerging construction technologies.",
+    title: "Faizan Manshad — Civil Engineer, BIM & Structural Design",
+    description:
+      "Portfolio of Faizan Manshad, civil engineering graduate, Revit BIM drafter at Urbana, and Associate Civil Engineer at OpenSpace, featuring structural design, BIM workflows, and augmented reality research.",
   },
 
   academic: {
     title: "Academic Portfolio | Faizan Manshad",
-    description: "Education, research, engineering projects, academic distinctions, and professional development throughout Faizan Manshad's civil engineering journey.",
+    description:
+      "Complete academic dossier of Faizan Manshad: education, research, work experience, engineering projects, certifications, honors, and IELTS 8.0 English proficiency.",
   },
 
   contact: {
-    title: "Let’s connect | Faizan Manshad",
-    description: "Contact Faizan Manshad about civil engineering, BIM, digital construction and research.",
-  }
+    title: "Contact | Faizan Manshad",
+    description:
+      "Contact Faizan Manshad for civil engineering, Revit BIM drafting, digital construction, and research inquiries.",
+  },
 };
 
 export const contactEmail = "contactfaizanmanshad@gmail.com";
 export const linkedInProfile = "https://www.linkedin.com/in/faizanmanshad/";
+export const verifiedProfileUrls = [
+  linkedInProfile,
+  "https://urbana.au/quick-links/team/#Faizan-Manshad",
+];

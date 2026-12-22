@@ -113,6 +113,9 @@ export const mediaPresentationConfig: Record<string, Partial<MediaPresentation>>
   "04-certifications-professional-development/display/one-day-workshop-on-introduction-to-r.webp": { frameWidth: 420, frameHeight: 320 },
   "04-certifications-professional-development/display/application-of-ai-ml-in-civil-engineering.webp": { frameWidth: 420, frameHeight: 320 },
 
+  // Language Proficiency (portrait Test Report Form)
+  "04-certifications-professional-development/display/faizan-manshad-ielts.webp": { frameWidth: 320, frameHeight: 420, rotation: 0 },
+
   // Extracurricular / Journey (stored portrait, needs rotation to become landscape)
   "03-extracurricular-activities/display/civil-mania-uow.webp": { rotation: 90 },
   "03-extracurricular-activities/display/civil-nexus-uow.webp": { rotation: 90 },

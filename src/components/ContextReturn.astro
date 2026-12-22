@@ -71,7 +71,9 @@
           ? "/about/"
           : parts[0] === "certifications" ||
               parts[0] === "training" ||
-              parts[0] === "conferences"
+              parts[0] === "conferences" ||
+              parts[0] === "education" ||
+              parts[0] === "languages"
             ? `/academic/#${parts[0]}`
             : parts[0] === "experience"
               ? "/work/"

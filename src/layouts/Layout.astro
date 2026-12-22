@@ -10,21 +10,46 @@ import ContextReturn from "../components/ContextReturn.astro";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
-import { SITE_METADATA } from "../consts";
+import {
+  SITE_METADATA,
+  SITE_NAME,
+  SITE_URL,
+  contactEmail,
+  verifiedProfileUrls,
+} from "../consts";
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
 
 interface Props {
   title?: string;
   description?: string;
   mode?: "explore" | "index";
+  noindex?: boolean;
+  pageType?: "WebPage" | "ProfilePage" | "CollectionPage" | "ContactPage";
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
   title = SITE_METADATA.default.title,
   description = SITE_METADATA.default.description,
   mode = "explore",
+  noindex = false,
+  pageType,
+  breadcrumbs,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const normalizedPath =
+  currentPath === "/"
+    ? "/"
+    : currentPath.endsWith("/")
+      ? currentPath
+      : `${currentPath}/`;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") || SITE_URL;
+const canonicalUrl = `${siteOrigin}${normalizedPath}`;
 
 // Derive mode from path if not explicitly set
 const resolvedMode: "explore" | "index" =
@@ -33,6 +58,167 @@ const resolvedMode: "explore" | "index" =
     : currentPath.startsWith("/academic")
       ? "index"
       : mode;
+
+const resolvedPageType =
+  pageType ??
+  (normalizedPath === "/" ||
+  normalizedPath === "/about/" ||
+  normalizedPath === "/academic/"
+    ? "ProfilePage"
+    : normalizedPath === "/work/" ||
+        normalizedPath === "/projects/" ||
+        normalizedPath === "/research/" ||
+        normalizedPath === "/recognition/"
+      ? "CollectionPage"
+      : normalizedPath === "/contact/"
+        ? "ContactPage"
+        : "WebPage");
+
+const pageLabel = title.split(" | ")[0].split(" — ")[0].trim() || SITE_NAME;
+
+function deriveBreadcrumbs(path: string, leafLabel: string): BreadcrumbItem[] {
+  if (path === "/") return [];
+  const segments = path.split("/").filter(Boolean);
+  const items: BreadcrumbItem[] = [{ name: "Home", url: "/" }];
+
+  if (segments.length === 1) {
+    const topNames: Record<string, string> = {
+      about: "About",
+      work: "Work",
+      projects: "Projects",
+      research: "Research",
+      recognition: "Recognition",
+      contact: "Contact",
+      academic: "Academic",
+    };
+    items.push({
+      name: topNames[segments[0]] || leafLabel,
+      url: `/${segments[0]}/`,
+    });
+    return items;
+  }
+
+  const section = segments[0];
+  if (section === "experience") {
+    items.push({ name: "Work", url: "/work/" });
+  } else if (section === "projects") {
+    items.push({ name: "Projects", url: "/projects/" });
+  } else if (section === "research") {
+    items.push({ name: "Research", url: "/research/" });
+  } else if (section === "recognition") {
+    items.push({ name: "Recognition", url: "/recognition/" });
+  } else if (section === "extracurriculars" || section === "volunteering") {
+    items.push({ name: "About", url: "/about/" });
+  } else if (
+    section === "education" ||
+    section === "certifications" ||
+    section === "training" ||
+    section === "conferences" ||
+    section === "languages"
+  ) {
+    items.push({ name: "Academic", url: "/academic/" });
+  }
+
+  items.push({ name: leafLabel, url: path });
+  return items;
+}
+
+const resolvedBreadcrumbs = !noindex
+  ? (breadcrumbs ?? deriveBreadcrumbs(normalizedPath, pageLabel))
+  : [];
+
+const websiteId = `${siteOrigin}/#website`;
+const personId = `${siteOrigin}/#person`;
+const webpageId = `${canonicalUrl}#webpage`;
+const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+
+const jsonLdGraph = !noindex
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": websiteId,
+          url: `${siteOrigin}/`,
+          name: SITE_NAME,
+          alternateName: "Faizan Manshad — Civil Engineer",
+          description: SITE_METADATA.home.description,
+          inLanguage: "en",
+          publisher: { "@id": personId },
+        },
+        {
+          "@type": "Person",
+          "@id": personId,
+          name: SITE_NAME,
+          url: `${siteOrigin}/`,
+          jobTitle: "Civil Engineer & BIM Drafter",
+          description:
+            "Civil engineering graduate, Revit BIM drafter at Urbana, and Associate Civil Engineer at OpenSpace.",
+          email: `mailto:${contactEmail}`,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Taxila",
+            addressCountry: "PK",
+          },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "COMSATS University Islamabad, Wah Campus",
+          },
+          worksFor: [
+            {
+              "@type": "Organization",
+              name: "Urbana",
+              url: "https://urbana.au/",
+            },
+            {
+              "@type": "Organization",
+              name: "OpenSpace",
+              url: "https://www.openspace.ai/",
+            },
+          ],
+          knowsAbout: [
+            "Civil Engineering",
+            "Building Information Modeling (BIM)",
+            "Autodesk Revit",
+            "Structural Design",
+            "Digital Construction",
+            "Augmented Reality",
+          ],
+          sameAs: verifiedProfileUrls,
+        },
+        {
+          "@type": resolvedPageType,
+          "@id": webpageId,
+          url: canonicalUrl,
+          name: title,
+          description,
+          inLanguage: "en",
+          isPartOf: { "@id": websiteId },
+          about: { "@id": personId },
+          ...(resolvedPageType === "ProfilePage"
+            ? { mainEntity: { "@id": personId } }
+            : {}),
+          ...(resolvedBreadcrumbs.length > 0
+            ? { breadcrumb: { "@id": breadcrumbId } }
+            : {}),
+        },
+        ...(resolvedBreadcrumbs.length > 0
+          ? [
+              {
+                "@type": "BreadcrumbList",
+                "@id": breadcrumbId,
+                itemListElement: resolvedBreadcrumbs.map((crumb, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: crumb.name,
+                  item: `${siteOrigin}${crumb.url}`,
+                })),
+              },
+            ]
+          : []),
+      ],
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -45,9 +231,12 @@ const resolvedMode: "explore" | "index" =
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Open Graph -->
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="en_US" />
@@ -58,13 +247,15 @@ const resolvedMode: "explore" | "index" =
     <meta name="twitter:description" content={description} />
 
     <!-- Canonical -->
-    <link rel="canonical" href={Astro.url.href} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
-    <!--
-      Fonts: Instrument Sans (variable, primary) + IBM Plex Mono (metadata)
-      Preconnect for performance, variable font axes: wdth + wght
-    -->
-    
+    {jsonLdGraph && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLdGraph)}
+      />
+    )}
+
     <script is:inline>
       (function () {
         var path = window.location.pathname;
@@ -75,7 +266,6 @@ const resolvedMode: "explore" | "index" =
         }
         var mode = sessionStorage.getItem("portfolioMode") || "explore";
         document.documentElement.setAttribute("data-active-mode", mode);
-        
       })();
     </script>
     <!-- Google tag (gtag.js) -->
@@ -127,5 +317,3 @@ const resolvedMode: "explore" | "index" =
     </script>
   </body>
 </html>
-
-
